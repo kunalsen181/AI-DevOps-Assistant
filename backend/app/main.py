@@ -1,0 +1,38 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.routers.auth import router as auth_router
+from app.routers.user import router as user_router
+from app.routers.chat import router as chat_router
+from app.routers import conversation
+
+app = FastAPI()
+
+origins = [
+    "http://localhost:5173",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+app.include_router(auth_router)
+app.include_router(
+    user_router,
+    prefix="/user",
+    tags=["User"]
+)
+
+app.include_router(chat_router)
+app.include_router(conversation.router)
+
+
+@app.get("/health")
+def health():
+    return {
+        "status": "ok",
+        "message": "Backend is running!"
+    }

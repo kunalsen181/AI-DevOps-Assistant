@@ -1,34 +1,67 @@
-from typing import TypedDict
-
 from langgraph.graph import (
     StateGraph,
+    MessagesState,
     START,
 )
 
-from langchain_core.messages import AnyMessage
-
 from app.ai.llm import llm
 from app.ai.prompt import chat_prompt
+from app.rag.retriever import retrieve_documents
 
 
-class ChatState(TypedDict):
-    messages: list[AnyMessage]
+class ChatState(MessagesState):
     conversation_summary: str
 
 
 def call_llm(state: ChatState):
 
-    messages = chat_prompt.invoke(
+    messages = state["messages"]
+
+    current_question = messages[-1].content
+
+    documents = retrieve_documents(
+        query=current_question,
+        k=4,
+    )
+
+    context_parts = []
+
+    for document in documents:
+
+        source = document.metadata.get(
+            "source",
+            "unknown",
+        )
+
+        context_parts.append(
+            f"Source: {source}\n"
+            f"{document.page_content}"
+        )
+
+    context = "\n\n".join(
+        context_parts
+    )
+
+    if not context:
+        context = (
+            "No relevant information was found "
+            "in the DevOps knowledge base."
+        )
+
+    prompt_messages = chat_prompt.invoke(
         {
-            "messages": state["messages"],
-            "conversation_summary": state[
-                "conversation_summary"
-            ],
+            "messages": messages,
+            "conversation_summary":
+                state.get(
+                    "conversation_summary",
+                    "",
+                ),
+            "context": context,
         }
     )
 
     response = llm.invoke(
-        messages
+        prompt_messages
     )
 
     return {

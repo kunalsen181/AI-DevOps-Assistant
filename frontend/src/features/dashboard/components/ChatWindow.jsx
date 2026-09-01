@@ -12,6 +12,7 @@ import {
 } from "react";
 
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import {
     Prism as SyntaxHighlighter,
@@ -31,9 +32,6 @@ function ChatWindow({
 
     const [copied, setCopied] = useState("");
 
-    /*
-     * Automatically scroll to the latest streamed content.
-     */
     useEffect(() => {
         bottomRef.current?.scrollIntoView({
             behavior: "smooth",
@@ -59,59 +57,126 @@ function ChatWindow({
     }
 
     return (
-        <div className="flex-1 overflow-y-auto px-4 py-8 md:px-8">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+        <div className="
+            flex-1
+            overflow-y-auto
+            px-3
+            py-5
+            sm:px-5
+            sm:py-6
+            md:px-8
+            md:py-8
+        ">
+            <div className="
+                mx-auto
+                flex
+                w-full
+                max-w-5xl
+                flex-col
+                gap-6
+                sm:gap-8
+            ">
 
                 {messages.length === 0 ? (
 
                     /*
-                     * Empty chat screen
+                     * EMPTY CHAT SCREEN
                      */
-                    <div className="mt-16 text-center">
+                    <div className="
+                        mx-auto
+                        mt-8
+                        w-full
+                        max-w-3xl
+                        text-center
+                        sm:mt-16
+                    ">
 
-                        <div className="mb-6 flex justify-center">
+                        {/* Bot Icon */}
+                        <div className="
+                            mb-5
+                            flex
+                            justify-center
+                            sm:mb-6
+                        ">
                             <div className="
                                 flex
-                                h-16
-                                w-16
+                                h-14
+                                w-14
                                 items-center
                                 justify-center
                                 rounded-2xl
                                 bg-blue-600
                                 shadow-lg
+                                shadow-blue-900/30
+                                sm:h-16
+                                sm:w-16
                             ">
-                                <Bot size={32} />
+                                <Bot
+                                    size={28}
+                                    className="sm:hidden"
+                                />
+
+                                <Bot
+                                    size={32}
+                                    className="hidden sm:block"
+                                />
                             </div>
                         </div>
 
-                        <h1 className="text-4xl font-bold">
+                        <h1 className="
+                            text-2xl
+                            font-bold
+                            text-white
+                            sm:text-3xl
+                            md:text-4xl
+                        ">
                             AI DevOps Assistant
                         </h1>
 
-                        <p className="mt-3 text-slate-400">
-                            Welcome back {user?.email}
+                        <p className="
+                            mt-3
+                            px-3
+                            text-sm
+                            text-slate-400
+                            sm:text-base
+                        ">
+                            Welcome back{" "}
+                            <span className="text-slate-300">
+                                {user?.email}
+                            </span>
                         </p>
 
                         <div className="
                             mx-auto
-                            mt-10
+                            mt-8
                             max-w-2xl
-                            rounded-3xl
+                            rounded-2xl
                             border
                             border-slate-800
-                            bg-slate-900
-                            p-8
+                            bg-slate-900/60
+                            p-5
                             text-left
+                            sm:mt-10
+                            sm:rounded-3xl
+                            sm:p-8
                         ">
-                            <h2 className="text-xl font-semibold">
+
+                            <h2 className="
+                                text-lg
+                                font-semibold
+                                text-white
+                                sm:text-xl
+                            ">
                                 Ask me anything about
                             </h2>
 
                             <div className="
-                                mt-6
+                                mt-5
                                 grid
                                 grid-cols-2
-                                gap-4
+                                gap-3
+                                sm:mt-6
+                                sm:gap-4
                                 md:grid-cols-3
                             ">
                                 {[
@@ -129,7 +194,7 @@ function ChatWindow({
                                             border
                                             border-slate-800
                                             bg-slate-950
-                                            px-4
+                                            px-3
                                             py-3
                                             text-center
                                             text-sm
@@ -137,19 +202,22 @@ function ChatWindow({
                                             transition
                                             hover:border-blue-500
                                             hover:text-white
+                                            sm:px-4
                                         "
                                     >
                                         {topic}
                                     </div>
                                 ))}
                             </div>
+
                         </div>
+
                     </div>
 
                 ) : (
 
                     /*
-                     * Conversation messages
+                     * CHAT MESSAGES
                      */
                     messages.map(
                         (message, index) => (
@@ -158,6 +226,7 @@ function ChatWindow({
                                 key={index}
                                 className={`
                                     flex
+                                    w-full
                                     ${
                                         message.role === "user"
                                             ? "justify-end"
@@ -175,30 +244,48 @@ function ChatWindow({
                                         flex
                                         w-full
                                         max-w-5xl
-                                        gap-4
+                                        gap-3
+                                        sm:gap-4
                                     ">
 
-                                        {/* Bot avatar */}
+                                        {/* Bot Avatar */}
                                         <div className="
                                             flex
-                                            h-10
-                                            w-10
+                                            h-9
+                                            w-9
                                             shrink-0
                                             items-center
                                             justify-center
                                             rounded-full
                                             bg-blue-600
+                                            shadow-md
+                                            sm:h-10
+                                            sm:w-10
                                         ">
-                                            <Bot size={18} />
+                                            <Bot
+                                                size={17}
+                                                className="sm:hidden"
+                                            />
+
+                                            <Bot
+                                                size={18}
+                                                className="hidden sm:block"
+                                            />
                                         </div>
 
-                                        <div className="min-w-0 flex-1">
+                                        <div className="
+                                            min-w-0
+                                            flex-1
+                                            overflow-hidden
+                                        ">
 
                                             <div className="
                                                 mb-2
-                                                text-sm
+                                                text-xs
                                                 font-semibold
-                                                text-slate-300
+                                                text-slate-400
+                                                sm:text-sm
+                                                sm:text-slate-300
                                             ">
                                                 AI Assistant
                                             </div>
@@ -208,17 +295,20 @@ function ChatWindow({
                                                 prose-invert
                                                 max-w-none
                                                 break-words
+                                                text-sm
                                                 leading-7
+                                                sm:text-[15px]
                                             ">
 
                                                 {message.content ? (
 
-                                                    /*
-                                                     * Render Markdown
-                                                     * once content exists.
-                                                     */
                                                     <ReactMarkdown
+                                                        remarkPlugins={[remarkGfm]}
                                                         components={{
+
+                                                            /*
+                                                             * CODE BLOCKS
+                                                             */
                                                             code({
                                                                 inline,
                                                                 className,
@@ -229,33 +319,36 @@ function ChatWindow({
                                                                 const match =
                                                                     /language-(\w+)/.exec(
                                                                         className ||
-                                                                            ""
+                                                                        ""
                                                                     );
 
-                                                                /*
-                                                                 * Code block
-                                                                 */
+                                                                const code =
+                                                                    String(
+                                                                        children
+                                                                    ).replace(
+                                                                        /\n$/,
+                                                                        ""
+                                                                    );
+
                                                                 if (
                                                                     !inline &&
                                                                     match
                                                                 ) {
-                                                                    const code =
-                                                                        String(
-                                                                            children
-                                                                        ).replace(
-                                                                            /\n$/,
-                                                                            ""
-                                                                        );
 
                                                                     return (
                                                                         <div className="
-                                                                            my-6
+                                                                            my-4
+                                                                            w-full
+                                                                            max-w-full
                                                                             overflow-hidden
-                                                                            rounded-2xl
+                                                                            rounded-xl
                                                                             border
                                                                             border-slate-700
+                                                                            sm:my-6
+                                                                            sm:rounded-2xl
                                                                         ">
 
+                                                                            {/* Code Header */}
                                                                             <div className="
                                                                                 flex
                                                                                 items-center
@@ -263,15 +356,19 @@ function ChatWindow({
                                                                                 border-b
                                                                                 border-slate-700
                                                                                 bg-slate-900
-                                                                                px-4
-                                                                                py-3
+                                                                                px-3
+                                                                                py-2.5
+                                                                                sm:px-4
+                                                                                sm:py-3
                                                                             ">
 
                                                                                 <span className="
-                                                                                    text-xs
+                                                                                    text-[10px]
+                                                                                    font-medium
                                                                                     uppercase
                                                                                     tracking-wider
                                                                                     text-slate-400
+                                                                                    sm:text-xs
                                                                                 ">
                                                                                     {
                                                                                         match[1]
@@ -285,8 +382,12 @@ function ChatWindow({
                                                                                         )
                                                                                     }
                                                                                     className="
+                                                                                        flex
+                                                                                        h-8
+                                                                                        w-8
+                                                                                        items-center
+                                                                                        justify-center
                                                                                         rounded-lg
-                                                                                        p-2
                                                                                         text-slate-400
                                                                                         transition
                                                                                         hover:bg-slate-800
@@ -300,7 +401,9 @@ function ChatWindow({
                                                                                             size={
                                                                                                 16
                                                                                             }
-                                                                                            className="text-green-400"
+                                                                                            className="
+                                                                                                text-green-400
+                                                                                            "
                                                                                         />
                                                                                     ) : (
                                                                                         <Copy
@@ -313,48 +416,60 @@ function ChatWindow({
 
                                                                             </div>
 
-                                                                            <SyntaxHighlighter
-                                                                                style={
-                                                                                    oneDark
-                                                                                }
-                                                                                language={
-                                                                                    match[1]
-                                                                                }
-                                                                                PreTag="div"
-                                                                                customStyle={{
-                                                                                    margin: 0,
-                                                                                    borderRadius: 0,
-                                                                                    padding: "20px",
-                                                                                    background:
-                                                                                        "#0f172a",
-                                                                                    fontSize:
-                                                                                        "0.9rem",
-                                                                                    lineHeight:
-                                                                                        "1.6",
-                                                                                }}
-                                                                                {...props}
-                                                                            >
-                                                                                {
-                                                                                    code
-                                                                                }
-                                                                            </SyntaxHighlighter>
+                                                                            {/* Horizontal scrolling for code */}
+                                                                            <div className="
+                                                                                max-w-full
+                                                                                overflow-x-auto
+                                                                            ">
+
+                                                                                <SyntaxHighlighter
+                                                                                    style={
+                                                                                        oneDark
+                                                                                    }
+                                                                                    language={
+                                                                                        match[1]
+                                                                                    }
+                                                                                    PreTag="div"
+                                                                                    customStyle={{
+                                                                                        margin: 0,
+                                                                                        borderRadius: 0,
+                                                                                        padding: "16px",
+                                                                                        background:
+                                                                                            "#0f172a",
+                                                                                        fontSize:
+                                                                                            "0.85rem",
+                                                                                        lineHeight:
+                                                                                            "1.6",
+                                                                                        minWidth:
+                                                                                            "max-content",
+                                                                                    }}
+                                                                                    {...props}
+                                                                                >
+                                                                                    {
+                                                                                        code
+                                                                                    }
+                                                                                </SyntaxHighlighter>
+
+                                                                            </div>
 
                                                                         </div>
                                                                     );
                                                                 }
 
                                                                 /*
-                                                                 * Inline code
+                                                                 * INLINE CODE
                                                                  */
                                                                 return (
                                                                     <code
                                                                         className="
+                                                                            break-words
                                                                             rounded
                                                                             bg-slate-800
                                                                             px-1.5
                                                                             py-1
-                                                                            text-sm
+                                                                            text-xs
                                                                             text-blue-200
+                                                                            sm:text-sm
                                                                         "
                                                                         {...props}
                                                                     >
@@ -365,19 +480,22 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
                                                             /*
-                                                             * Better headings
+                                                             * HEADINGS
                                                              */
                                                             h1({
                                                                 children,
                                                             }) {
                                                                 return (
                                                                     <h1 className="
-                                                                        mb-4
+                                                                        mb-3
                                                                         mt-6
-                                                                        text-3xl
+                                                                        text-2xl
                                                                         font-bold
                                                                         text-white
+                                                                        sm:mb-4
+                                                                        sm:text-3xl
                                                                     ">
                                                                         {
                                                                             children
@@ -393,9 +511,10 @@ function ChatWindow({
                                                                     <h2 className="
                                                                         mb-3
                                                                         mt-6
-                                                                        text-2xl
+                                                                        text-xl
                                                                         font-bold
                                                                         text-white
+                                                                        sm:text-2xl
                                                                     ">
                                                                         {
                                                                             children
@@ -411,9 +530,10 @@ function ChatWindow({
                                                                     <h3 className="
                                                                         mb-2
                                                                         mt-5
-                                                                        text-xl
+                                                                        text-lg
                                                                         font-semibold
                                                                         text-white
+                                                                        sm:text-xl
                                                                     ">
                                                                         {
                                                                             children
@@ -422,8 +542,9 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
                                                             /*
-                                                             * Paragraphs
+                                                             * PARAGRAPH
                                                              */
                                                             p({
                                                                 children,
@@ -431,9 +552,11 @@ function ChatWindow({
                                                                 return (
                                                                     <p className="
                                                                         mb-4
-                                                                        text-[15px]
+                                                                        break-words
+                                                                        text-sm
                                                                         leading-7
                                                                         text-slate-200
+                                                                        sm:text-[15px]
                                                                     ">
                                                                         {
                                                                             children
@@ -442,8 +565,9 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
                                                             /*
-                                                             * Lists
+                                                             * UNORDERED LIST
                                                              */
                                                             ul({
                                                                 children,
@@ -451,10 +575,13 @@ function ChatWindow({
                                                                 return (
                                                                     <ul className="
                                                                         mb-4
-                                                                        ml-6
+                                                                        ml-5
                                                                         list-disc
                                                                         space-y-2
+                                                                        text-sm
                                                                         text-slate-200
+                                                                        sm:ml-6
+                                                                        sm:text-[15px]
                                                                     ">
                                                                         {
                                                                             children
@@ -463,16 +590,23 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
+                                                            /*
+                                                             * ORDERED LIST
+                                                             */
                                                             ol({
                                                                 children,
                                                             }) {
                                                                 return (
                                                                     <ol className="
                                                                         mb-4
-                                                                        ml-6
+                                                                        ml-5
                                                                         list-decimal
                                                                         space-y-2
+                                                                        text-sm
                                                                         text-slate-200
+                                                                        sm:ml-6
+                                                                        sm:text-[15px]
                                                                     ">
                                                                         {
                                                                             children
@@ -481,8 +615,9 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
                                                             /*
-                                                             * Tables
+                                                             * TABLE
                                                              */
                                                             table({
                                                                 children,
@@ -490,20 +625,25 @@ function ChatWindow({
                                                                 return (
                                                                     <div className="
                                                                         my-5
+                                                                        w-full
+                                                                        max-w-full
                                                                         overflow-x-auto
                                                                         rounded-xl
                                                                         border
                                                                         border-slate-700
                                                                     ">
+
                                                                         <table className="
-                                                                            w-full
+                                                                            min-w-full
                                                                             border-collapse
-                                                                            text-sm
+                                                                            text-xs
+                                                                            sm:text-sm
                                                                         ">
                                                                             {
                                                                                 children
                                                                             }
                                                                         </table>
+
                                                                     </div>
                                                                 );
                                                             },
@@ -513,14 +653,16 @@ function ChatWindow({
                                                             }) {
                                                                 return (
                                                                     <th className="
+                                                                        whitespace-nowrap
                                                                         border-b
                                                                         border-slate-700
                                                                         bg-slate-900
-                                                                        px-4
+                                                                        px-3
                                                                         py-3
                                                                         text-left
                                                                         font-semibold
                                                                         text-white
+                                                                        sm:px-4
                                                                     ">
                                                                         {
                                                                             children
@@ -536,9 +678,11 @@ function ChatWindow({
                                                                     <td className="
                                                                         border-b
                                                                         border-slate-800
-                                                                        px-4
+                                                                        px-3
                                                                         py-3
+                                                                        align-top
                                                                         text-slate-300
+                                                                        sm:px-4
                                                                     ">
                                                                         {
                                                                             children
@@ -547,8 +691,9 @@ function ChatWindow({
                                                                 );
                                                             },
 
+
                                                             /*
-                                                             * Blockquotes
+                                                             * BLOCKQUOTE
                                                              */
                                                             blockquote({
                                                                 children,
@@ -559,9 +704,11 @@ function ChatWindow({
                                                                         border-l-4
                                                                         border-blue-500
                                                                         bg-slate-900/60
-                                                                        px-5
+                                                                        px-4
                                                                         py-3
+                                                                        text-sm
                                                                         text-slate-300
+                                                                        sm:px-5
                                                                     ">
                                                                         {
                                                                             children
@@ -579,21 +726,20 @@ function ChatWindow({
                                                 ) : (
 
                                                     /*
-                                                     * Empty assistant
-                                                     * message while waiting
-                                                     * for first token.
+                                                     * TYPING INDICATOR
                                                      */
                                                     <div className="
                                                         flex
                                                         items-center
-                                                        gap-1
+                                                        gap-1.5
                                                         py-3
                                                     ">
+
                                                         <span className="
                                                             h-2
                                                             w-2
                                                             rounded-full
-                                                            bg-slate-400
+                                                            bg-blue-400
                                                             animate-bounce
                                                         " />
 
@@ -602,7 +748,7 @@ function ChatWindow({
                                                                 h-2
                                                                 w-2
                                                                 rounded-full
-                                                                bg-slate-400
+                                                                bg-blue-400
                                                                 animate-bounce
                                                             "
                                                             style={{
@@ -616,7 +762,7 @@ function ChatWindow({
                                                                 h-2
                                                                 w-2
                                                                 rounded-full
-                                                                bg-slate-400
+                                                                bg-blue-400
                                                                 animate-bounce
                                                             "
                                                             style={{
@@ -624,11 +770,14 @@ function ChatWindow({
                                                                     "300ms",
                                                             }}
                                                         />
+
                                                     </div>
                                                 )}
 
                                             </div>
+
                                         </div>
+
                                     </div>
 
                                 ) : (
@@ -638,19 +787,31 @@ function ChatWindow({
                                      */
                                     <div className="
                                         flex
-                                        max-w-2xl
+                                        max-w-[90%]
                                         items-end
-                                        gap-3
+                                        gap-2
+                                        sm:max-w-2xl
+                                        sm:gap-3
                                     ">
 
                                         <div className="
-                                            rounded-3xl
+                                            break-words
+                                            rounded-2xl
+                                            rounded-br-md
                                             bg-blue-600
-                                            px-5
-                                            py-4
+                                            px-4
+                                            py-3
+                                            text-sm
                                             text-white
                                             shadow-lg
+                                            shadow-blue-900/20
+                                            sm:rounded-3xl
+                                            sm:rounded-br-md
+                                            sm:px-5
+                                            sm:py-4
+                                            sm:text-base
                                         ">
+
                                             <p className="
                                                 whitespace-pre-wrap
                                                 break-words
@@ -659,19 +820,32 @@ function ChatWindow({
                                                     message.content
                                                 }
                                             </p>
+
                                         </div>
 
+
+                                        {/* User Avatar */}
                                         <div className="
                                             flex
-                                            h-10
-                                            w-10
+                                            h-9
+                                            w-9
                                             shrink-0
                                             items-center
                                             justify-center
                                             rounded-full
                                             bg-indigo-600
+                                            sm:h-10
+                                            sm:w-10
                                         ">
-                                            <User size={18} />
+                                            <User
+                                                size={17}
+                                                className="sm:hidden"
+                                            />
+
+                                            <User
+                                                size={18}
+                                                className="hidden sm:block"
+                                            />
                                         </div>
 
                                     </div>
@@ -681,6 +855,77 @@ function ChatWindow({
                         )
                     )
                 )}
+
+                {/* Streaming/loading safety indicator */}
+                {loading &&
+                    messages.length > 0 &&
+                    messages[
+                        messages.length - 1
+                    ]?.role !== "assistant" && (
+
+                        <div className="
+                            flex
+                            items-center
+                            gap-3
+                            text-sm
+                            text-slate-400
+                        ">
+
+                            <div className="
+                                flex
+                                h-9
+                                w-9
+                                items-center
+                                justify-center
+                                rounded-full
+                                bg-blue-600
+                            ">
+                                <Bot size={17} />
+                            </div>
+
+                            <div className="
+                                flex
+                                gap-1
+                            ">
+                                <span className="
+                                    h-2
+                                    w-2
+                                    rounded-full
+                                    bg-blue-400
+                                    animate-bounce
+                                " />
+
+                                <span
+                                    className="
+                                        h-2
+                                        w-2
+                                        rounded-full
+                                        bg-blue-400
+                                        animate-bounce
+                                    "
+                                    style={{
+                                        animationDelay:
+                                            "150ms",
+                                    }}
+                                />
+
+                                <span
+                                    className="
+                                        h-2
+                                        w-2
+                                        rounded-full
+                                        bg-blue-400
+                                        animate-bounce
+                                    "
+                                    style={{
+                                        animationDelay:
+                                            "300ms",
+                                    }}
+                                />
+                            </div>
+
+                        </div>
+                    )}
 
                 <div ref={bottomRef} />
 

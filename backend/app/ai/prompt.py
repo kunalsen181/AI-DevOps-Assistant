@@ -16,9 +16,12 @@ chat_prompt = ChatPromptTemplate.from_messages(
             "system",
             "Conversation memory:\n{conversation_summary}",
         ),
+        (
+            "system",
+            "Relevant knowledge from the DevOps knowledge base:\n{context}",
+        ),
         MessagesPlaceholder(
             variable_name="messages",
         ),
     ]
 )
-

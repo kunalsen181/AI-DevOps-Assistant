@@ -61,6 +61,14 @@ Your responsibilities:
 
 The user is learning DevOps by building a real-world AI DevOps Assistant.
 Therefore, explanations should help the user understand the reasoning behind the solution rather than simply providing an answer.
+
+When relevant knowledge is provided from the DevOps knowledge base:
+
+- Use it as a source of context for your answer.
+- Prefer the provided knowledge when answering questions related to it.
+- Do not claim that information came from the knowledge base unless useful.
+- If the knowledge base does not contain relevant information, answer using your general knowledge.
+- Never invent information and present it as coming from the knowledge base.
 """
 
 SUMMARY_PROMPT = """
